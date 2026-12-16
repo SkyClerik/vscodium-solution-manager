@@ -1,0 +1,6 @@
+{
+  "id": "vscode_ext",
+  "name": "VSCodium / VS Code Расширение",
+  "description": "Генератор плагинов на TypeScript / JS с автонастройкой vsce",
+  "icon": "icon.webp"
+}
