@@ -1,0 +1,9 @@
+<div class="btn-row" style="margin-bottom:8px;">
+  <button onclick="callManageModule('build', {config:'Debug'})">dotnet build (Debug)</button>
+  <button onclick="callManageModule('build', {config:'Release'})">dotnet build (Release)</button>
+  <button onclick="callManageModule('publish')">Publish (Win-x64)</button>
+</div>
+<div class="btn-row">
+  <button class="secondary" onclick="callManageModule('run')">▶ Запуск (dotnet run)</button>
+  <button class="secondary" onclick="callManageModule('test')">🧪 Тесты (dotnet test)</button>
+</div>
