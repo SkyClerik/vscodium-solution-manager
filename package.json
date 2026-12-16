@@ -1,0 +1,77 @@
+{
+  "name": "fluttersolution",
+  "displayName": "FlutterSolution",
+  "description": "Менеджер создания, сборки и запуска Flutter проектов",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fluttersolution.openManager",
+        "title": "Открыть Flutter Solution Manager",
+        "icon": "$(rocket)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fluttersolution-sidebar",
+          "title": "Flutter Solution",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "fluttersolution-sidebar": [
+        {
+          "id": "fluttersolution.launcherView",
+          "name": "Менеджер проектов"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "fluttersolution.launcherView",
+        "contents": "Управление Flutter проектами.\n[Открыть менеджер](command:fluttersolution.openManager)"
+      }
+    ],
+    "configuration": {
+      "title": "FlutterSolution",
+      "properties": {
+        "fluttersolution.sdkPath": {
+          "type": "string",
+          "default": "D:\\Programs\\Flutter\\flutter\\bin\\flutter.bat",
+          "description": "Путь к исполняемому файлу flutter.bat"
+        },
+        "fluttersolution.projectsRoot": {
+          "type": "string",
+          "default": "H:\\Dart",
+          "description": "Папка по умолчанию для хранения проектов"
+        },
+        "fluttersolution.autoOpenAfterCreate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Автоматически открывать созданный проект в новом окне"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.3.0"
+  }
+}

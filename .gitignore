@@ -1,0 +1,10 @@
+out
+dist
+node_modules
+.vscode-test/
+*.vsix
+release/
+debug/
+.git_publish_tmp/
+publish.bat
+publish_worker.js

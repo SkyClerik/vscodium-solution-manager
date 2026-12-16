@@ -1,0 +1,82 @@
+body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); background: var(--vscode-editor-background); margin: 0; padding: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.tabs { display: flex; background: var(--vscode-editorGroupHeader-tabsBackground); border-bottom: 1px solid var(--vscode-panel-border); }
+.tab { padding: 10px 20px; cursor: pointer; border-right: 1px solid var(--vscode-panel-border); opacity: 0.7; }
+.tab.active { background: var(--vscode-tab-activeBackground); opacity: 1; font-weight: bold; border-top: 2px solid var(--vscode-focusBorder); }
+.content { flex: 1; padding: 16px; overflow-y: auto; display: none; }
+.content.active { display: block; }
+
+.split { display: flex; height: calc(100vh - 75px); gap: 16px; }
+.left-list { width: 250px; flex-shrink: 0; border: 1px solid var(--vscode-panel-border); overflow-y: auto; background: var(--vscode-sideBar-background); }
+.project-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--vscode-panel-border); }
+.project-item:hover { background: var(--vscode-list-hoverBackground); }
+.project-item.selected { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.right-details { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* Верхний блок: вертикальная иконка слева + инфо и 2 ряда кнопок справа */
+.top-section { display: flex; gap: 18px; align-items: stretch; }
+.big-icon-box { width: 150px; height: 220px; border-radius: 6px; border: 1px dashed var(--vscode-panel-border); background: #181818; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; flex-shrink: 0; }
+.big-icon-box:hover { border-color: var(--vscode-focusBorder); }
+.big-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+.info-and-actions { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Нижний блок: логи слева + скриншоты справа */
+.bottom-section { display: flex; gap: 14px; flex: 1; min-height: 200px; }
+.console { flex: 1; background: #181818; color: #4ec9b0; font-family: Consolas, monospace; padding: 10px; overflow-y: auto; white-space: pre-wrap; border: 1px solid var(--vscode-panel-border); margin: 0; }
+.gallery-card { width: 320px; flex-shrink: 0; display: flex; flex-direction: column; border: 1px solid var(--vscode-panel-border); background: #141414; position: relative; }
+.preview-box { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+.preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.gallery-controls { display: flex; justify-content: space-between; align-items: center; padding: 6px; background: var(--vscode-sideBar-background); border-top: 1px solid var(--vscode-panel-border); gap: 6px; }
+
+/* Оверлей Full-режима поверх всего окна с зумом и перетаскиванием */
+.fullscreen-overlay { position: fixed; inset: 0; background: rgba(10, 10, 10, 0.96); z-index: 9999; display: none; align-items: center; justify-content: center; overflow: hidden; user-select: none; }
+.fullscreen-overlay.open { display: flex; }
+.fullscreen-overlay img { max-width: 95vw; max-height: 95vh; object-fit: contain; cursor: grab; transform-origin: center center; transition: transform 0.05s linear; }
+.fullscreen-overlay img:active { cursor: grabbing; }
+.fs-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; background: rgba(0, 0, 0, 0.75); padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); z-index: 10000; }
+.fs-btn { background: rgba(255, 255, 255, 0.15); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); padding: 8px 16px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+.fs-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* Общие элементы форм */
+.form-group { margin-bottom: 14px; }
+label { display: block; margin-bottom: 5px; font-weight: 600; }
+input[type="text"] { width: 100%; box-sizing: border-box; padding: 6px 10px; background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border); }
+.row { display: flex; gap: 8px; align-items: center; }
+button { padding: 6px 14px; cursor: pointer; background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; border-radius: 2px; }
+button:hover { background: var(--vscode-button-hoverBackground); }
+button.secondary { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+button.danger { background: #a1260d; color: #fff; }
+.badge { display: inline-block; padding: 2px 8px; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); border-radius: 10px; font-size: 12px; }
+
+/* Модальное окно редактирования описания */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 9000; display: none; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal-box { background: var(--vscode-editor-background); border: 1px solid var(--vscode-panel-border); padding: 18px; width: 460px; max-width: 90vw; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 12px; }
+.modal-box textarea { width: 100%; box-sizing: border-box; background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border); padding: 8px; font-family: var(--vscode-font-family); font-size: 13px; resize: vertical; }
+
+/* Вертикальная панель категорий слева от списка проектов */
+.cat-bar { width: 78px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--vscode-panel-border); padding-right: 8px; overflow-y: auto; }
+.cat-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; text-align: center; opacity: 0.75; }
+.cat-tab:hover { background: var(--vscode-list-hoverBackground); opacity: 1; }
+.cat-tab.active { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); border-color: var(--vscode-focusBorder); opacity: 1; }
+.cat-tab img { width: 32px; height: 32px; object-fit: contain; border-radius: 4px; }
+.cat-tab span { font-size: 11px; word-break: break-word; line-height: 1.2; }
+
+/* Unity-style список категорий в настройках */
+.unity-list-box { border: 1px solid var(--vscode-panel-border); background: var(--vscode-sideBar-background); border-radius: 4px; max-width: 650px; }
+.unity-list-header { padding: 6px 10px; background: var(--vscode-editorGroupHeader-tabsBackground); border-bottom: 1px solid var(--vscode-panel-border); font-weight: bold; display: flex; justify-content: space-between; }
+.unity-element { border-bottom: 1px solid var(--vscode-panel-border); padding: 10px; display: flex; gap: 12px; align-items: center; }
+.unity-element.selected { background: rgba(65, 132, 228, 0.15); border-left: 3px solid var(--vscode-focusBorder); }
+.unity-cat-icon { width: 48px; height: 48px; border: 1px dashed var(--vscode-panel-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; flex-shrink: 0; background: #181818; }
+.unity-cat-icon img { width: 100%; height: 100%; object-fit: contain; }
+.unity-fields { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.unity-footer { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 8px; background: var(--vscode-editorGroupHeader-tabsBackground); }
+
+/* Список модулей-генераторов (картинка слева + название справа) */
+.gen-list { width: 250px; flex-shrink: 0; border: 1px solid var(--vscode-panel-border); background: var(--vscode-sideBar-background); display: flex; flex-direction: column; }
+.gen-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--vscode-panel-border); }
+.gen-item:hover { background: var(--vscode-list-hoverBackground); }
+.gen-item.selected { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.gen-item img { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; border-radius: 4px; }
+
+
