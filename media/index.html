@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="{{STYLE_URI}}">
+</head>
+<body>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('manage', this)">Управление проектами</div>
+  <div class="tab" onclick="switchTab('create', this)">Создание проекта</div>
+  <div class="tab" onclick="switchTab('settings', this)">Настройки</div>
+</div>
+
+<!-- ВКЛАДКА 1: УПРАВЛЕНИЕ ПРОЕКТАМИ -->
+<div id="tab-manage" class="content active">
+  <div class="split">
+    <div class="cat-bar" id="categoryBar"></div>
+    <div class="left-list" id="projectsList"></div>
+    <div class="right-details" id="projectDetails">
+      <p style="opacity:0.6;">Выберите проект из списка слева...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 2: СОЗДАНИЕ ПРОЕКТА -->
+<div id="tab-create" class="content">
+  <div class="split">
+    <div class="gen-list">
+      <div id="generatorsList" style="flex:1; overflow-y:auto;"></div>
+      <div style="padding:8px; border-top:1px solid var(--vscode-panel-border); display:flex; flex-direction:column; gap:6px;">
+        <button style="width:100%;" onclick="openGithubStore()">🌐 Скачать с GitHub</button>
+        <button class="secondary" style="width:100%;" onclick="vscode.postMessage({command:'openGeneratorsFolder'})">📂 Папка модулей</button>
+      </div>
+    </div>
+    <div class="right-details" style="display:flex; flex-direction:column;">
+      <div id="moduleViewContainer" style="flex:1; overflow-y:auto; padding-bottom:10px;">
+        <p style="opacity:0.6;">Папка модулей пуста или генератор не выбран...</p>
+      </div>
+      <div class="console" style="height: 200px; margin-top: auto;">Логи выполнения...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 3: НАСТРОЙКИ -->
+<div id="tab-settings" class="content">
+  <div class="form-group" style="max-width: 650px;">
+    <label>Путь к Flutter SDK (flutter.bat):</label>
+    <input type="text" id="setSdkPath">
+  </div>
+  <div class="form-group">
+    <label><input type="checkbox" id="setAutoOpen"> Открывать новый проект в новом окне после создания</label>
+  </div>
+
+  <div class="form-group">
+    <div class="unity-list-box">
+      <div class="unity-list-header">
+        <span>Категории проектов (Вкладки)</span>
+        <span id="catCountBadge">0</span>
+      </div>
+      <div id="unityCategoryList"></div>
+      <div class="unity-footer">
+        <button class="secondary" style="padding: 2px 12px; font-weight: bold;" onclick="addCategory()">+</button>
+        <button class="secondary" style="padding: 2px 12px; font-weight: bold;" onclick="removeSelectedCategory()">-</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button onclick="saveAllSettings()">Сохранить настройки</button>
+    <button class="secondary" onclick="vscode.postMessage({command:'openConfigFolder'})">📂 Открыть папку настроек (config.json)</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ ОПИСАНИЯ -->
+<div class="modal-overlay" id="descModal">
+  <div class="modal-box">
+    <h3 style="margin:0;">Описание проекта</h3>
+    <textarea id="descTextarea" rows="6" placeholder="Введите описание проекта..."></textarea>
+    <div class="row" style="justify-content: flex-end;">
+      <button class="secondary" onclick="closeDescModal()">Отменить</button>
+      <button onclick="applyDescription()">Применить</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА МОДУЛЕЙ GITHUB -->
+<div class="modal-overlay" id="githubModal">
+  <div class="modal-box" style="width: 580px; max-height: 80vh;">
+    <div class="row" style="justify-content: space-between;">
+      <h3 style="margin:0;">Модули генерации на GitHub</h3>
+      <button class="secondary" style="padding:3px 10px;" onclick="closeGithubStore()">✕</button>
+    </div>
+    <div id="githubModulesList" style="overflow-y:auto; display:flex; flex-direction:column; gap:8px; max-height:60vh;">
+      <p style="opacity:0.6;">Загрузка списка из репозитория...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ОВЕРЛЕЙ FULL-РЕЖИМА СКРИНШОТОВ -->
+<div class="fullscreen-overlay" id="fsOverlay">
+  <img id="fsImage" src="">
+  <div class="fs-controls">
+    <button class="fs-btn" onclick="changeSlide(-1)">&lt;</button>
+    <button class="fs-btn" onclick="changeSlide(1)">&gt;</button>
+    <button class="fs-btn" onclick="resetTransform()">100%</button>
+    <button class="fs-btn" onclick="toggleFullscreen(false)">Full (Свернуть)</button>
+  </div>
+</div>
+
+<script src="{{SCRIPT_URI}}"></script>
+</body>
+</html>

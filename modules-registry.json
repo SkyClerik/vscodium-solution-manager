@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-20T21:17:22.449Z",
+  "repository": "SkyClerik/vscodium-solution-manager",
+  "modules": [
+    {
+      "id": "csharp",
+      "branch": "csharp",
+      "name": "C# (.NET) Решение",
+      "description": "Создание решений (.sln) и проектов .NET с выбором шаблона и версии SDK",
+      "iconUrl": "https://raw.githubusercontent.com/SkyClerik/vscodium-solution-manager/csharp/icon.webp",
+      "readmeUrl": "https://github.com/SkyClerik/vscodium-solution-manager/tree/csharp",
+      "zipUrl": "https://github.com/SkyClerik/vscodium-solution-manager/archive/refs/heads/csharp.zip"
+    },
+    {
+      "id": "flutter",
+      "branch": "flutter",
+      "name": "Flutter Приложение",
+      "description": "Создание проектов Flutter (Windows, Web, Android, Linux)",
+      "iconUrl": "https://raw.githubusercontent.com/SkyClerik/vscodium-solution-manager/flutter/icon.webp",
+      "readmeUrl": "https://github.com/SkyClerik/vscodium-solution-manager/tree/flutter",
+      "zipUrl": "https://github.com/SkyClerik/vscodium-solution-manager/archive/refs/heads/flutter.zip"
+    },
+    {
+      "id": "vscode_ext",
+      "branch": "vscode_ext",
+      "name": "VSCodium / VS Code Расширение",
+      "description": "Генератор плагинов на TypeScript / JS с автонастройкой vsce",
+      "iconUrl": "https://raw.githubusercontent.com/SkyClerik/vscodium-solution-manager/vscode_ext/icon.webp",
+      "readmeUrl": "https://github.com/SkyClerik/vscodium-solution-manager/tree/vscode_ext",
+      "zipUrl": "https://github.com/SkyClerik/vscodium-solution-manager/archive/refs/heads/vscode_ext.zip"
+    }
+  ]
+}
