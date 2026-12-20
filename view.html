@@ -1,0 +1,58 @@
+<h2 style="margin:0 0 12px 0;">Создание Flutter проекта</h2>
+
+<div class="form-group">
+  <label>Папка назначения:</label>
+  <div class="row">
+    <input type="text" id="flDir" style="flex:1">
+    <button class="secondary" onclick="callModule('browseDir')">Обзор...</button>
+  </div>
+</div>
+
+<div class="row" style="margin-bottom:12px;">
+  <div style="flex:2;">
+    <label>Имя папки проекта (можно начинать с цифр):</label>
+    <input type="text" id="flName" value="new_flutter_app">
+  </div>
+  <div style="flex:1;">
+    <label>Организация (--org):</label>
+    <input type="text" id="flOrg" value="com.example">
+  </div>
+</div>
+
+<div class="form-group">
+  <label>Платформы:</label>
+  <div class="row">
+    <label><input type="checkbox" class="flPlat" value="windows" checked> Windows</label>
+    <label><input type="checkbox" class="flPlat" value="web" checked> Web</label>
+    <label><input type="checkbox" class="flPlat" value="android"> Android</label>
+    <label><input type="checkbox" class="flPlat" value="linux"> Linux</label>
+  </div>
+</div>
+
+<div class="form-group">
+  <label><input type="checkbox" id="flEmpty"> Пустой шаблон без лишнего кода (--empty)</label>
+</div>
+
+<div class="row">
+  <button onclick="runFlutterCreate()">Создать проект</button>
+  <button class="secondary" onclick="callModule('doctor')">Проверить Flutter Doctor</button>
+</div>
+
+<script>
+  window.onModuleLoad = (data) => {
+    if (data && data.defaultDir) document.getElementById('flDir').value = data.defaultDir;
+  };
+  window.onModuleEvent = (event, data) => {
+    if (event === 'dirPicked' && data) document.getElementById('flDir').value = data;
+  };
+  function runFlutterCreate() {
+    const platforms = Array.from(document.querySelectorAll('.flPlat:checked')).map(c => c.value);
+    callModule('create', {
+      dir: document.getElementById('flDir').value.trim(),
+      name: document.getElementById('flName').value.trim(),
+      org: document.getElementById('flOrg').value.trim(),
+      empty: document.getElementById('flEmpty').checked,
+      platforms
+    });
+  }
+</script>
