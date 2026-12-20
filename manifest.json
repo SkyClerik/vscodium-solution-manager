@@ -1,0 +1,6 @@
+{
+  "id": "csharp",
+  "name": "C# (.NET) Решение",
+  "description": "Создание решений (.sln) и проектов .NET с выбором шаблона и версии SDK",
+  "icon": "icon.webp"
+}

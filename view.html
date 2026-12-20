@@ -1,0 +1,85 @@
+<h2 style="margin:0 0 12px 0;">Генератор C# (.NET) решений</h2>
+
+<div class="form-group">
+  <label>Корневая папка (RootPath):</label>
+  <div class="row">
+    <input type="text" id="csRootPath" value="H:\CSharp" style="flex:1">
+    <button class="secondary" onclick="callModule('browseDir')">Обзор...</button>
+  </div>
+</div>
+
+<div class="row" style="margin-bottom:12px;">
+  <div style="flex:2;">
+    <label>Имя решения / проекта (Name):</label>
+    <input type="text" id="csName" value="NewDotnetApp">
+  </div>
+  <div style="flex:1;">
+    <label>Целевой Framework:</label>
+    <select id="csFramework" style="width:100%;padding:6px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border);">
+      <option value="net6.0">.NET 6.0 (LTS)</option>
+      <option value="net7.0">.NET 7.0</option>
+      <option value="net8.0" selected>.NET 8.0 (LTS)</option>
+      <option value="net9.0">.NET 9.0 (STS)</option>
+      <option value="net10.0">.NET 10.0</option>
+      <option value="net11.0">.NET 11.0</option>
+    </select>
+  </div>
+</div>
+
+<div class="form-group">
+  <label>Шаблон проекта (Template):</label>
+  <select id="csTemplate" onchange="onTemplateChanged()" style="width:100%;padding:6px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border);"></select>
+  <div id="csTemplateDesc" style="font-size:12px; opacity:0.75; margin-top:4px;"></div>
+</div>
+
+<div class="form-group" style="border-left: 2px solid var(--vscode-focusBorder); padding-left: 10px;">
+  <label><input type="checkbox" id="csWrapSln" checked> Создать файл решения (.sln) и добавить проект в него</label>
+  <label><input type="checkbox" id="csAddCoreLib"> Добавить библиотеку бизнес-логики (&lt;Name&gt;.Core / classlib)</label>
+  <label><input type="checkbox" id="csAddTests"> Добавить проект модульных тестов (&lt;Name&gt;.Tests / xunit)</label>
+  <label><input type="checkbox" id="csAddGitignore" checked> Добавить стандартный .gitignore для .NET</label>
+</div>
+
+<div class="row">
+  <button onclick="runDotnetCreate()">Создать решение</button>
+  <button class="secondary" onclick="callModule('checkSdks')">Установленные .NET SDK</button>
+</div>
+
+<script>
+  let templatesMap = [];
+
+  window.onModuleLoad = (data) => {
+    if (!data) return;
+    if (data.defaultDir) document.getElementById('csRootPath').value = data.defaultDir;
+    if (data.templates) {
+      templatesMap = data.templates;
+      const sel = document.getElementById('csTemplate');
+      sel.innerHTML = templatesMap.map(t => `<option value="${t.cliKey}">${t.displayName} [${t.cliKey}]</option>`).join('');
+      onTemplateChanged();
+    }
+  };
+
+  window.onModuleEvent = (event, data) => {
+    if (event === 'dirPicked' && data) {
+      document.getElementById('csRootPath').value = data;
+    }
+  };
+
+  function onTemplateChanged() {
+    const key = document.getElementById('csTemplate').value;
+    const found = templatesMap.find(t => t.cliKey === key);
+    document.getElementById('csTemplateDesc').textContent = found ? found.description : '';
+  }
+
+  function runDotnetCreate() {
+    callModule('create', {
+      rootPath: document.getElementById('csRootPath').value.trim(),
+      name: document.getElementById('csName').value.trim(),
+      templateKey: document.getElementById('csTemplate').value,
+      framework: document.getElementById('csFramework').value,
+      wrapSln: document.getElementById('csWrapSln').checked,
+      addCoreLib: document.getElementById('csAddCoreLib').checked,
+      addTests: document.getElementById('csAddTests').checked,
+      addGitignore: document.getElementById('csAddGitignore').checked
+    });
+  }
+</script>
