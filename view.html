@@ -1,0 +1,66 @@
+<h2 style="margin:0 0 12px 0;">Создание расширения VSCodium / VS Code</h2>
+
+<div class="form-group">
+  <label>Папка назначения:</label>
+  <div class="row">
+    <input type="text" id="extDir" value="H:\VSCode_ext" style="flex:1">
+    <button class="secondary" onclick="callModule('browseDir')">Обзор...</button>
+  </div>
+</div>
+
+<div class="row" style="margin-bottom:12px;">
+  <div style="flex:1;">
+    <label>Отображаемое имя (Display Name):</label>
+    <input type="text" id="extDisplayName" value="My Super Extension">
+  </div>
+  <div style="flex:1;">
+    <label>Идентификатор папки / ID (латиница, нижний регистр):</label>
+    <input type="text" id="extId" value="my-super-extension">
+  </div>
+</div>
+
+<div class="row" style="margin-bottom:12px;">
+  <div style="flex:1;">
+    <label>Тип расширения:</label>
+    <select id="extType" style="width:100%;padding:6px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border);">
+      <option value="ts">New Extension (TypeScript) — рекомендуется</option>
+      <option value="js">New Extension (JavaScript)</option>
+      <option value="colortheme">New Color Theme (Цветовая тема)</option>
+      <option value="snippets">New Code Snippets (Сниппеты)</option>
+    </select>
+  </div>
+  <div style="flex:1;">
+    <label>Описание:</label>
+    <input type="text" id="extDesc" value="Мое расширение для VSCodium">
+  </div>
+</div>
+
+<div class="form-group">
+  <label><input type="checkbox" id="extInstallVsce" checked> Сразу установить локально @vscode/vsce и подготовить к упаковке в .vsix</label>
+  <label><input type="checkbox" id="extGitInit"> Инициализировать Git репозиторий (--gitInit)</label>
+</div>
+
+<div class="row">
+  <button onclick="runExtCreate()">Создать расширение</button>
+  <button class="secondary" onclick="callModule('checkNode')">Проверить Node.js и npm</button>
+</div>
+
+<script>
+  window.onModuleLoad = (data) => {
+    if (data && data.defaultDir) document.getElementById('extDir').value = data.defaultDir;
+  };
+  window.onModuleEvent = (event, data) => {
+    if (event === 'dirPicked' && data) document.getElementById('extDir').value = data;
+  };
+  function runExtCreate() {
+    callModule('create', {
+      dir: document.getElementById('extDir').value.trim(),
+      displayName: document.getElementById('extDisplayName').value.trim(),
+      id: document.getElementById('extId').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-'),
+      type: document.getElementById('extType').value,
+      desc: document.getElementById('extDesc').value.trim(),
+      installVsce: document.getElementById('extInstallVsce').checked,
+      gitInit: document.getElementById('extGitInit').checked
+    });
+  }
+</script>
